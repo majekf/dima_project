@@ -204,26 +204,35 @@ async function parseBillWithGemini(base64Image) {
     }
   };
 
-  // helper to get a fetch implementation (your existing function)
-  async function getFetch() {
-    if (typeof fetch !== 'undefined') return fetch;
-    try {
-      const mod = await import('node-fetch');
-      return mod.default || mod;
-    } catch (e) {
-      throw new Error('`fetch` is not available. Use Node 18+ or install node-fetch (npm i node-fetch).');
-    }
-  }
-
   try {
-    const _fetch = await getFetch();
-    const res = await _fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
+    let json;
+    
+    if (use_google_implementation) {
+      // Use Google Apps Script's UrlFetchApp
+      const response = UrlFetchApp.fetch(url, {
+        method: 'post',
+        headers: { 'Content-Type': 'application/json' },
+        payload: JSON.stringify(body),
+        muteHttpExceptions: true
+      });
+      
+      json = JSON.parse(response.getContentText());
+    } else {
+      // Use Node.js fetch
+      let _fetch = fetch;
+      if (typeof fetch === 'undefined') {
+        const mod = await import('node-fetch');
+        _fetch = mod.default || mod;
+      }
+      
+      const res = await _fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
 
-    const json = await res.json();
+      json = await res.json();
+    }
 
     // with structured output, the model should return valid JSON text
     console.log('Full response:', JSON.stringify(json, null, 2));
