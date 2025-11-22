@@ -1,7 +1,7 @@
 /******************************************************
  * CONFIGURATION
  ******************************************************/
-const GEMINI_API_KEY = "AIzaSyAMOtOuc8iCcCtBl8vwwhHfxEoBTw6qAHY";
+const GEMINI_API_KEY = "api-key-dont-share";
 const GEMINI_MODEL = "gemini-2.0-flash";
 const ACCOUNTING_SHEET_NAME = "Accounting";
 const use_google_implementation = false; // flip to true to try Google Apps behavior
