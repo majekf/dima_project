@@ -143,7 +143,7 @@ async function parseBillWithGemini(base64Image) {
     type: "object",
     properties: {
       vendor: { type: ["string","null"] },
-      date: { type: ["string","null"], format: "date" },
+      date: { type: ["string","null"]}, //, format: "date" 
       currency: { type: ["string","null"] },
       total_amount: { type: ["number","null"] },
       tax_amount: { type: ["number","null"] },
